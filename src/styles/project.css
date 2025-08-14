@@ -1,0 +1,19 @@
+.contact-button {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.contact-button .btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: #4CAF50;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.contact-button .btn:hover {
+  background: #45a049;
+}
