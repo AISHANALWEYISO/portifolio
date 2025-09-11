@@ -1,91 +1,143 @@
 // src/pages/Contact.js
 import React, { useState } from "react";
+import "../styles/contact.css";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [status, setStatus] = useState("");
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // For demo, just alert the message
-    alert(`Message sent!\nName: ${formData.name}\nEmail: ${formData.email}\nMessage: ${formData.message}`);
-    // Reset form
-    setFormData({ name: "", email: "", message: "" });
+    setStatus("sending");
+
+    const form = e.target;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        form.reset();
+        setTimeout(() => setStatus(""), 5000); // Clear success after 5s
+      } else {
+        setStatus("error");
+      }
+    } catch (err) {
+      setStatus("error");
+    }
   };
 
   return (
-    <div className="container py-5" style={{ backgroundColor: "#f0f2f5", minHeight: "100vh" }}>
-      <h1 className="text-center mb-5">Contact Me</h1>
+    <div className="contact-container">
+      {/* Hero Banner */}
+      <section className="contact-hero">
+        <h1>Let’s Work Together 🤝</h1>
+        <p>
+          Have a project in mind? Want to collaborate? Or just say hi?
+          <br />
+          I’d love to hear from you — drop me a message below!
+        </p>
+      </section>
 
-      <div className="row justify-content-center">
-        {/* Contact Info */}
-        <div className="col-md-4 mb-4">
-          <div className="card p-4" style={{ borderRadius: "15px", boxShadow: "0 5px 20px rgba(0,0,0,0.1)" }}>
-            <h5>Email</h5>
-            <p>
-              <a href="mailto:nalweyisoa22@gmail.com" className="text-decoration-none">
-                nalweyisoa22@gmail.com
-              </a>
-            </p>
-            <h5>Phone</h5>
-            <p>+256 700 000000</p>
+      {/* Contact Form + Info */}
+      <section className="contact-content">
+        <div className="contact-info">
+          <h2>📬 Get In Touch</h2>
+          <p>
+            I respond to all messages within 24–48 hours. Whether it’s freelance work, mentorship, collabs, or just tech talk — I’m here for it.
+          </p>
+
+          <div className="contact-methods">
+            <div className="method-item">
+              <div className="method-icon">📧</div>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:yourname@example.com">yourname@example.com</a>
+              </div>
+            </div>
+            <div className="method-item">
+              <div className="method-icon">☕</div>
+              <div>
+                <h3>Coffee Chat</h3>
+                <p>Open to virtual coffee meetings! Let me know in your message.</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="col-md-6">
-          <div className="card p-4" style={{ borderRadius: "15px", boxShadow: "0 5px 20px rgba(0,0,0,0.1)" }}>
-            <form onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <label className="form-label">Name</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Your Name"
-                />
-              </div>
-              <div className="mb-3">
-                <label className="form-label">Email</label>
-                <input
-                  type="email"
-                  className="form-control"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder="Your Email"
-                />
-              </div>
-              <div className="mb-3">
-                <label className="form-label">Message</label>
-                <textarea
-                  className="form-control"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="5"
-                  required
-                  placeholder="Your Message"
-                ></textarea>
-              </div>
-              <button type="submit" className="btn btn-success w-100">
-                Send Message
-              </button>
-            </form>
-          </div>
+        <div className="contact-form-wrapper">
+          <h2>📨 Send Me a Message</h2>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <input
+                type="text"
+                name="subject"
+                placeholder="Subject (e.g., Project, Collab, Mentorship)"
+                required
+              />
+            </div>
+            <div className="form-group">
+              <textarea
+                name="message"
+                rows="6"
+                placeholder="Tell me about your project, idea, or just say hello 😊"
+                required
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={status === "sending"}
+            >
+              {status === "sending"
+                ? "Sending..."
+                : status === "success"
+                ? "✅ Sent — Thank You!"
+                : "Send Message →"}
+            </button>
+
+            {status === "error" && (
+              <p className="error-message">
+                ❌ Oops! Something went wrong. Try again or email me directly.
+              </p>
+            )}
+          </form>
         </div>
-      </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="contact-cta">
+        <h2>Prefer to Email Directly? 📩</h2>
+        <p>Click below to open your email app with a pre-filled message.</p>
+        <a
+          href="mailto:yourname@example.com?subject=Let's Connect!&body=Hi Aisha,%0D%0A%0D%0AI found your portfolio and would love to chat about...%0D%0A%0D%0ABest,%0D%0A"
+          className="cta-button"
+        >
+          ✉️ yourname@example.com
+        </a>
+      </section>
     </div>
   );
 };
