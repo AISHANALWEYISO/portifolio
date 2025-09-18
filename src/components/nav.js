@@ -1,7 +1,6 @@
-// src/components/Navbar.js
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaUser } from "react-icons/fa"; // import user icon
+import { FaUser } from "react-icons/fa";
 
 const Navbar = () => {
   const [active, setActive] = useState("home"); // default active link
