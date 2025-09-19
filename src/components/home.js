@@ -27,7 +27,7 @@ const Home = () => {
   return (
     <div className="home-container">
       {/* Use the new Navbar */}
-      <Navbar />
+   
 
       {/* Hero Section */}
       <section id="hero" className="hero">
